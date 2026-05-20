@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="page-width">
+    <%- include('../partials/header') %>
+    <main class="content-for-layout">
+      <section class="section">
+        <div class="section color-scheme-1">
+          <div class="product-detail">
+            <!-- Back Link -->
+            <a href="/<%= product.gender %>" class="product-detail__back">← Retour</a>
+
+            <!-- Main Product Info -->
+            <div class="product-detail__container">
+              <!-- Product Image -->
+              <div class="product-detail__image-section">
+                <div class="product-detail__image-wrapper">
+                  <div class="product-detail__image-placeholder">
+                    <%= product.name %>
+                  </div>
+                </div>
+
+                <!-- Thumbnails -->
+                <div class="product-detail__thumbnails">
+                  <% for (let i = 0; i < 6; i++) { %>
+                    <div class="product-detail__thumbnail"></div>
+                  <% } %>
+                </div>
+              </div>
+
+              <!-- Product Details -->
+              <div class="product-detail__info-section">
+                <div class="product-detail__header">
+                  <h1 class="product-detail__title"><%= product.name %></h1>
+                  <p class="product-detail__brand"><%= product.brand %></p>
+                  <p class="product-detail__category"><%= product.category %></p>
+                  <% if (product.originalPrice > product.price) { %>
+                    <div class="product-detail__badges">
+                      <span class="badge--discount">SOLDE</span>
+                      <span class="badge--price">-<%= Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) %>%</span>
+                    </div>
+                  <% } %>
+                </div>
+
+                <!-- Colors -->
+                <div class="product-detail__colors">
+                  <p class="product-detail__colors-label">Couleurs</p>
+                  <div class="colors-grid">
+                    <% product.colors.forEach(color => { %>
+                      <span 
+                        class="product-detail__color" 
+                        style="background-color: <%= color %>;"
+                        title="<%= color %>"
+                      ></span>
+                    <% }); %>
+                  </div>
+                </div>
+
+                <!-- Price -->
+                <div class="product-detail__pricing">
+                  <div class="price--current-large">$<%= product.price %></div>
+                  <% if (product.originalPrice > product.price) { %>
+                    <div class="price--original-large">$<%= product.originalPrice %></div>
+                  <% } %>
+                </div>
+
+                <!-- Sizes -->
+                <div class="product-detail__sizes">
+                  <p class="product-detail__sizes-label">Tailles disponibles</p>
+                  <div class="sizes-grid">
+                    <% product.sizes.forEach(size => { %>
+                      <button class="size-btn"><%= size %></button>
+                    <% }); %>
+                  </div>
+                </div>
+
+                <!-- Add to Cart Button -->
+                <button class="btn btn-primary product-detail__btn">AJOUTER AU PANIER</button>
+
+                <!-- Description -->
+                <div class="product-detail__description">
+                  <h3>Description</h3>
+                  <p><%= product.description %></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="product-detail__related">
+              <h2 class="product-detail__related-title">Vous pourriez aussi aimer</h2>
+              <div class="products-grid">
+                <% relatedProducts.forEach(prod => { %>
+                  <div class="product-card">
+                    <a href="/produit/<%= prod.id %>" class="product-card__link">
+                      <div class="product-card__image-wrapper">
+                        <div class="product-card__image-placeholder">
+                          <%= prod.name %>
+                        </div>
+                        <% if (prod.originalPrice > prod.price) { %>
+                          <div class="product-card__badge">
+                            <span class="badge--discount">-<%= Math.round(((prod.originalPrice - prod.price) / prod.originalPrice) * 100) %>%</span>
+                          </div>
+                        <% } %>
+                      </div>
+
+                      <div class="product-card__info">
+                        <div class="product-card__colors">
+                          <% prod.colors.forEach(color => { %>
+                            <span 
+                              class="product-card__color" 
+                              style="background-color: <%= color %>;"
+                            ></span>
+                          <% }); %>
+                        </div>
+
+                        <div class="product-card__details">
+                          <h3 class="product-card__name"><%= prod.name %></h3>
+                          <p class="product-card__brand"><%= prod.brand %></p>
+                          
+                          <div class="product-card__price">
+                            <span class="price--current">$<%= prod.price %></span>
+                            <% if (prod.originalPrice > prod.price) { %>
+                              <span class="price--original">$<%= prod.originalPrice %></span>
+                            <% } %>
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

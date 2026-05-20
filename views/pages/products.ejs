@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="page-width">
+    <%- include('../partials/header') %>
+    <main class="content-for-layout">
+      <section class="section">
+        <div class="section color-scheme-1">
+          <div class="products-page">
+            <!-- Title -->
+            <div class="products-page__header">
+              <h1 class="products-page__title">Inventaire pour <%= gender === 'femme' ? 'femme' : 'homme' %></h1>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="products-page__filters">
+              <div class="category-filters">
+                <% categories.forEach(cat => { %>
+                  <a 
+                    href="/<%= gender %>?category=<%= cat.value %>" 
+                    class="category-filter <%= activeCategory === cat.value ? 'category-filter--active' : '' %>"
+                  >
+                    <%= cat.label %>
+                  </a>
+                <% }); %>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+              <% products.forEach(product => { %>
+                <div class="product-card">
+                  <a href="/produit/<%= product.id %>" class="product-card__link">
+                    <div class="product-card__image-wrapper">
+                      <div class="product-card__image-placeholder">
+                        <%= product.name %>
+                      </div>
+                      <% if (product.originalPrice > product.price) { %>
+                        <div class="product-card__badge">
+                          <span class="badge--discount">-<%= Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) %>%</span>
+                        </div>
+                      <% } %>
+                    </div>
+
+                    <div class="product-card__info">
+                      <div class="product-card__colors">
+                        <% product.colors.forEach(color => { %>
+                          <span 
+                            class="product-card__color" 
+                            style="background-color: <%= color %>;"
+                            title="<%= color %>"
+                          ></span>
+                        <% }); %>
+                      </div>
+
+                      <div class="product-card__details">
+                        <h3 class="product-card__name"><%= product.name %></h3>
+                        <p class="product-card__brand"><%= product.brand %></p>
+                        
+                        <div class="product-card__price">
+                          <span class="price--current">$<%= product.price %></span>
+                          <% if (product.originalPrice > product.price) { %>
+                            <span class="price--original">$<%= product.originalPrice %></span>
+                          <% } %>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              <% }); %>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
