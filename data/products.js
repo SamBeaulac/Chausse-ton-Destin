@@ -1,0 +1,121 @@
+const products = [
+  {
+    id: 1,
+    name: "Air Force",
+    brand: "Nike",
+    price: 100,
+    originalPrice: 150,
+    category: "urbain",
+    gender: "homme",
+    image: "/images/products/air-force-1.jpg",
+    colors: ["#000000", "#FFFFFF", "#FF0000"],
+    sizes: [6, 7, 8, 9, 10, 11, 12, 13],
+    description: "Iconic sneaker with timeless design"
+  },
+  {
+    id: 2,
+    name: "Air Force",
+    brand: "Nike",
+    price: 110,
+    originalPrice: 160,
+    category: "sport",
+    gender: "homme",
+    image: "/images/products/air-force-2.jpg",
+    colors: ["#000000", "#FFFFFF"],
+    sizes: [6, 7, 8, 9, 10, 11, 12],
+    description: "Classic white sneaker"
+  },
+  {
+    id: 3,
+    name: "Air Force",
+    brand: "Nike",
+    price: 95,
+    originalPrice: 145,
+    category: "sport",
+    gender: "homme",
+    image: "/images/products/air-force-3.jpg",
+    colors: ["#2F4F7F", "#FFFFFF", "#FF0000"],
+    sizes: [5, 6, 7, 8, 9, 10, 11, 12, 13],
+    description: "Updated classic design"
+  },
+  {
+    id: 4,
+    name: "Premium Running",
+    brand: "Nike",
+    price: 120,
+    originalPrice: 180,
+    category: "entraînement",
+    gender: "homme",
+    image: "/images/products/running-1.jpg",
+    colors: ["#00FF00", "#FF00FF"],
+    sizes: [6, 7, 8, 9, 10, 11, 12],
+    description: "High performance running shoe"
+  },
+  {
+    id: 5,
+    name: "Mountain Trail",
+    brand: "Nike",
+    price: 130,
+    originalPrice: 190,
+    category: "randonnée",
+    gender: "homme",
+    image: "/images/products/trail-1.jpg",
+    colors: ["#8B4513", "#000000"],
+    sizes: [6, 7, 8, 9, 10, 11, 12, 13],
+    description: "Durable trail hiking shoe"
+  },
+  {
+    id: 6,
+    name: "Sport Court",
+    brand: "Nike",
+    price: 105,
+    originalPrice: 155,
+    category: "tennis",
+    gender: "homme",
+    image: "/images/products/court-1.jpg",
+    colors: ["#FFFFFF", "#000000", "#0000FF"],
+    sizes: [5, 6, 7, 8, 9, 10, 11, 12, 13],
+    description: "Professional court shoe"
+  },
+  {
+    id: 7,
+    name: "Women's Air Force",
+    brand: "Nike",
+    price: 95,
+    originalPrice: 140,
+    category: "urbain",
+    gender: "femme",
+    image: "/images/products/womens-1.jpg",
+    colors: ["#FF1493", "#FFFFFF", "#000000"],
+    sizes: [5, 6, 7, 8, 9, 10],
+    description: "Classic women's sneaker"
+  },
+  {
+    id: 8,
+    name: "Women's Running",
+    brand: "Nike",
+    price: 115,
+    originalPrice: 170,
+    category: "entraînement",
+    gender: "femme",
+    image: "/images/products/womens-2.jpg",
+    colors: ["#FFB6C1", "#FFFFFF"],
+    sizes: [5, 6, 7, 8, 9, 10],
+    description: "Lightweight running shoe"
+  },
+  {
+    id: 9,
+    name: "Women's Trail",
+    brand: "Nike",
+    price: 125,
+    originalPrice: 185,
+    category: "randonnée",
+    gender: "femme",
+    image: "/images/products/womens-3.jpg",
+    colors: ["#8B4513", "#FF8C00"],
+    sizes: [5, 6, 7, 8, 9, 10],
+    description: "Women's mountain trail shoe"
+  }
+];
+
+module.exports = products;
